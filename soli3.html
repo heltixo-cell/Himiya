@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><title>Тренажёр: соли (контроль)</title>
+<style>
+body{background:#f1f5f9;color:#0f172a;margin:12px;font-family:system-ui,sans-serif}
+.w{max-width:1080px;margin:0 auto;background:#fff;padding:16px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+h2{margin:0 0 10px;color:#1e3a8a;font-size:18px}
+.b{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;align-items:center}
+button{padding:6px 10px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;font-weight:600;cursor:pointer;font-size:13px}
+button:disabled{opacity:.45;cursor:not-allowed}
+.act{background:#1d4ed8;color:#fff;border-color:#1d4ed8}.rnd{background:#7c3aed;color:#fff;border-color:#7c3aed}.okb{background:#16a34a;color:#fff;border-color:#16a34a}
+.m{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}.l{flex:1;min-width:0}.r{width:205px;flex-shrink:0;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:8px}
+.ng{display:grid;grid-template-columns:1fr 1fr;gap:4px}.nb{padding:5px 3px;font-size:12px;background:#fff}.wide{grid-column:span 2}.clr{grid-column:span 2;background:#fee2e2;color:#991b1b}
+table{width:100%;border-collapse:collapse;font-family:'Times New Roman',serif;margin-bottom:9px}
+th,td{border:1.5px solid #334155;text-align:center;height:60px;width:25%}th{background:#f1f5f9;font-size:20px}
+td.met{background:#f8fafc;font-size:20px;font-weight:bold;text-align:left;padding-left:12px}
+th.diag{background:linear-gradient(to top right,#f8fafc 49.2%,#334155 49.5%,#334155 50.5%,#f1f5f9 50.8%);padding:4px 8px}
+.dt{display:block;text-align:right;font-size:13px;margin-bottom:5px}.db{display:block;text-align:left;font-size:13px}
+sub{font-size:.78em;line-height:0;position:relative;bottom:-.22em}
+td.cell{cursor:pointer;padding:2px}td.foc{outline:2.5px solid #2563eb;outline-offset:-2.5px;background:#eff6ff}
+td.ok{background:#dcfce7;color:#14532d}td.part{background:#fef9c3;color:#713f12}td.err{background:#fee2e2;color:#7f1d1d}
+.fb{font-size:21px;font-weight:bold;min-height:24px}.nbx{font-family:system-ui,sans-serif;font-size:11.5px;font-weight:600;color:#1d4ed8;min-height:15px}
+.kbd{background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:7px}.kr{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px;align-items:center}
+.kb{font-family:'Times New Roman',serif;font-size:15px;padding:4px 9px;background:#fff;min-width:34px}.num{background:#eff6ff;color:#1e40af}.del{font-family:system-ui,sans-serif;font-size:12px;background:#fee2e2;color:#991b1b}
+.res{font-size:14px;font-weight:bold;margin-left:auto;display:flex;align-items:center;gap:8px}.gr{font-size:16px;padding:2px 9px;border-radius:5px;color:#fff}
+</style></head><body>
+<div class="w"><h2>Контрольный тренажёр: формулы и названия солей (8 класс, § 17)</h2>
+<div class="b" id="vBar"></div>
+<div class="m"><div class="l"><table id="tbl"></table><div class="kbd" id="kbd"><div class="kr" id="kM"></div><div class="kr" id="kR"></div>
+<div class="kr"><b style="font-size:12px;color:#64748b;width:62px">Индексы:</b><button class="kb" onclick="ins('(')">(</button><button class="kb" onclick="ins(')')">)</button>
+<button class="kb num" onclick="ins('2')">2</button><button class="kb num" onclick="ins('3')">3</button><button class="kb num" onclick="ins('4')">4</button>
+<button class="kb del" onclick="bk()">⌫</button><button class="kb del" onclick="cl()">Очистить</button></div></div></div>
+<div class="r"><div style="font-size:12px;font-weight:700;color:#1e3a8a;margin-bottom:6px;text-align:center">Названия солей</div><div class="ng" id="nB"></div></div></div>
+<div class="b"><button class="okb" id="chkBtn" onclick="chk()">Проверить</button><button onclick="render()">Заново</button><b id="att" style="font-size:13px;color:#475569">Попыток: 2/2</b><span class="res" id="res"></span></div></div>
+<script>
+const A=[{f:'HF',r:'F',v:1,p:0,nm:'фторид'},{f:'HCl',r:'Cl',v:1,p:0,nm:'хлорид'},{f:'HBr',r:'Br',v:1,p:0,nm:'бромид'},{f:'HI',r:'I',v:1,p:0,nm:'иодид'},{f:'HNO3',r:'NO3',v:1,p:1,nm:'нитрат'},{f:'H2S',r:'S',v:2,p:0,nm:'сульфид'},{f:'H2SO3',r:'SO3',v:2,p:1,nm:'сульфит'},{f:'H2SO4',r:'SO4',v:2,p:1,nm:'сульфат'},{f:'H2CO3',r:'CO3',v:2,p:1,nm:'карбонат'},{f:'H2SiO3',r:'SiO3',v:2,p:1,nm:'силикат'},{f:'H3PO4',r:'PO4',v:3,p:1,nm:'ортофосфат'}];
+const M=[{l:'Li',s:'Li',v:1},{l:'Na',s:'Na',v:1},{l:'K',s:'K',v:1},{l:'Ag (+1)',s:'Ag',v:1},{l:'Mg',s:'Mg',v:2},{l:'Ca',s:'Ca',v:2},{l:'Ba',s:'Ba',v:2},{l:'Zn',s:'Zn',v:2},{l:'Cu (+2)',s:'Cu',v:2},{l:'Fe (+2)',s:'Fe',v:2},{l:'Al',s:'Al',v:3},{l:'Fe (+3)',s:'Fe',v:3},{l:'Cr (+3)',s:'Cr',v:3},{l:'Ni (+3)',s:'Ni',v:3}];
+const gcd=(a,b)=>b?gcd(b,a%b):a,fm=(m,a)=>{let g=gcd(m.v,a.v),i=a.v/g,j=m.v/g;return m.s+(i>1?i:'')+(j>1?(a.p?`(${a.r})${j}`:`${a.r}${j}`):a.r);};
+const mk=(n,al,ml)=>{let ac=al.map(f=>A.find(x=>x.f===f)),mt=ml.map(l=>M.find(x=>x.l===l));return{n,ac,mt,ans:mt.map(m=>ac.map(a=>fm(m,a)))};};
+const V=[mk('Вариант 1',['HBr','H3PO4','H2CO3'],['Ca','K','Fe (+3)']),mk('Вариант 2',['HCl','H3PO4','H2SO3'],['Na','Mg','Cr (+3)']),mk('Вариант 3',['HNO3','H3PO4','H2SiO3'],['Zn','Li','Al']),mk('Вариант 4',['HF','H3PO4','H2SO4'],['Fe (+2)','Ag (+1)','Ni (+3)'])];
+let cur=V[0],ci=0,vals,nms,sts,cr=0,cc=0,tr=2,lk=false,fmt=s=>s.replace(/([A-Za-z\)])(\d+)/g,'$1<sub>$2</sub>');
+function selV(i){ci=i;cur=V[i];render();}
+function rndV(){ci=-1;let pk=a=>[...a].sort(()=>Math.random()-.5).slice(0,3),ac=pk(A),mt=pk(M);cur={n:'Случайный',ac,mt,ans:mt.map(m=>ac.map(a=>fm(m,a)))};render();}
+function setLk(v){lk=v;document.getElementById('chkBtn').disabled=v;document.querySelectorAll('#kbd button,#nB button').forEach(b=>b.disabled=v);}
+function render(){
+  vals=[['','',''],['','',''],['','','']];nms=[['','',''],['','',''],['','','']];sts=[['','',''],['','',''],['','','']];cr=0;cc=0;tr=2;
+  document.getElementById('vBar').innerHTML=V.map((v,i)=>`<button class="${i===ci?'act':''}" onclick="selV(${i})">${v.n}</button>`).join('')+`<button class="rnd ${ci===-1?'act':''}" onclick="rndV()">🎲 Случайный</button>`;
+  document.getElementById('res').innerHTML='';document.getElementById('att').textContent='Попыток: 2/2';
+  document.getElementById('tbl').innerHTML=`<tr><th class="diag"><span class="dt">кислота</span><span class="db">металл</span></th>`+cur.ac.map(a=>`<th>${fmt(a.f)}</th>`).join('')+`</tr>`+cur.mt.map((m,r)=>`<tr><td class="met">${m.l}</td>`+[0,1,2].map(c=>`<td class="cell" id="td-${r}-${c}" onclick="foc(${r},${c})"></td>`).join('')+`</tr>`).join('');
+  document.getElementById('kM').innerHTML=`<b style="font-size:12px;color:#64748b;width:62px">Металлы:</b>`+[...new Set(cur.mt.map(m=>m.s))].map(s=>`<button class="kb" onclick="ins('${s}')">${s}</button>`).join('');
+  document.getElementById('kR').innerHTML=`<b style="font-size:12px;color:#64748b;width:62px">Остатки:</b>`+[...new Set(cur.ac.map(a=>a.r))].map(s=>`<button class="kb" onclick="ins('${s}')">${fmt(s)}</button>`).join('');
+  document.getElementById('nB').innerHTML=A.map(a=>`<button class="nb${a.nm==='ортофосфат'?' wide':''}" onclick="snm('${a.nm}')">${a.nm}</button>`).join('')+`<button class="nb clr" onclick="snm('')">Убрать</button>`;
+  setLk(false);draw();
+}
+function foc(r,c){if(!lk){cr=r;cc=c;draw();}}
+function draw(){
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    let td=document.getElementById(`td-${r}-${c}`),act=!lk&&cr===r&&cc===c,v=vals[r][c],nm=nms[r][c];
+    td.className='cell'+(sts[r][c]?' '+sts[r][c]:'')+(act?' foc':'');
+    td.innerHTML=`<div class="fb">${v?fmt(v):(act?'|':'<span style="color:#cbd5e1">...</span>')}</div><div class="nbx">${nm||(act?'название →':'')}</div>`;
+  }
+}
+function ins(t){if(!lk){vals[cr][cc]+=t;sts[cr][cc]='';draw();}}
+function snm(n){if(!lk){nms[cr][cc]=n;sts[cr][cc]='';draw();}}
+function bk(){if(!lk){vals[cr][cc]=vals[cr][cc].slice(0,-1);sts[cr][cc]='';draw();}}
+function cl(){if(!lk){vals[cr][cc]='';nms[cr][cc]='';sts[cr][cc]='';draw();}}
+document.addEventListener('keydown',e=>{
+  if(lk||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==='Backspace'){e.preventDefault();bk();}else if(e.key==='Delete'){e.preventDefault();cl();}
+  else if(e.key==='Tab'||e.key==='Enter'){e.preventDefault();let i=(cr*3+cc+1)%9;foc(Math.floor(i/3),i%3);}
+  else if(/^[A-Za-z0-9\(\)]$/.test(e.key)){e.preventDefault();ins(e.key);}
+});
+function chk(){
+  if(lk||tr<=0)return;
+  tr--;let pts=0;
+  for(let r=0;r<3;r++)for(let c=0;c<3;c++){
+    let f=vals[r][c]===cur.ans[r][c],n=nms[r][c]===cur.ac[c].nm;
+    if(f&&n){sts[r][c]='ok';pts+=2;}else if(f||n){sts[r][c]='part';pts+=1;}else sts[r][c]='err';
+  }
+  let mk=pts>=17?'5':pts>=13?'4':pts>=9?'3':'2',bg=pts>=17?'#16a34a':pts>=13?'#2563eb':pts>=9?'#d97706':'#dc2626';
+  document.getElementById('att').textContent=`Попыток: ${tr}/2`;
+  if(tr===0||pts===18)setLk(true);
+  draw();document.getElementById('res').innerHTML=`<span>Баллы: ${pts}/18</span><span class="gr" style="background:${bg}">Оценка: ${mk}</span>`;
+}
+selV(0);
+</script></body></html>
