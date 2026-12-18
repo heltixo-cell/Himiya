@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тренажёр: Молярный объём газов (V = n · Vm)</title>
+<style>
+body{font-family:'Segoe UI',sans-serif;background:#f0f4f8;color:#1e293b;padding:15px;line-height:1.4}
+.box{max-width:800px;margin:auto;background:#fff;padding:22px;border-radius:10px;box-shadow:0 3px 12px rgba(0,0,0,.08)}
+h1{color:#1d4ed8;text-align:center;font-size:21px;margin:0 0 8px}
+.ref{background:#eff6ff;border:1px solid #bfdbfe;padding:8px 12px;border-radius:6px;font-size:13px;text-align:center;margin-bottom:15px;color:#1e3a8a}
+.q{margin-bottom:14px;padding:12px 15px;border-left:4px solid #2563eb;background:#f8fafc;border-radius:5px}
+.q p{margin:0 0 8px;font-weight:600;font-size:15px}
+input{padding:7px 10px;border:1px solid #cbd5e1;border-radius:4px;font-size:15px;width:160px}
+input:disabled{background:#e2e8f0;color:#475569}
+.fb{margin-top:6px;font-weight:bold;font-size:13px}
+.ok{color:#15803d}.err{color:#b91c1c}
+.btns{text-align:center;margin-top:20px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+button{padding:10px 18px;font-size:15px;border:none;border-radius:6px;cursor:pointer;color:#fff;font-weight:bold}
+.b-chk{background:#2563eb}.b-chk:disabled{background:#94a3b8;cursor:not-allowed}
+.b-clr{background:#475569}
+.b-new{background:#0d9488}
+#res{text-align:center;font-size:18px;font-weight:bold;margin-top:16px;color:#1d4ed8}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>Расчётный тренажёр: Молярный объём газов (н.у.)</h1>
+<div class="ref">Справка: <b>Vₘ = 22,4 л/моль</b> | <b>Nₐ = 6,02 · 10²³ моль⁻¹</b> | Округляйте ответы до сотых (при необходимости).</div>
+<div id="tasks"></div>
+<div class="btns">
+<button class="b-chk" id="chkBtn" onclick="check()">Проверить работу</button>
+<button class="b-clr" onclick="clearAns()">Очистить поля</button>
+<button class="b-new" onclick="gen()">Новый вариант</button>
+</div>
+<div id="res"></div>
+</div>
+
+<script>
+const gases=[
+{f:'O₂',n:'кислорода',M:32},{f:'CO₂',n:'углекислого газа',M:44},
+{f:'H₂',n:'водорода',M:2},{f:'N₂',n:'азота',M:28},
+{f:'CH₄',n:'метана',M:16},{f:'Cl₂',n:'хлора',M:71},
+{f:'SO₂',n:'сернистого газа',M:64},{f:'NH₃',n:'аммиака',M:17}
+];
+let ans=[];
+
+function rG(){return gases[Math.floor(Math.random()*gases.length)];}
+function rN(){return [0.2,0.25,0.4,0.5,0.75,1.5,2,2.5,3,4,5][Math.floor(Math.random()*11)];}
+
+function gen(){
+ans=[];
+let g1=rG(),n1=rN(),v1=+(n1*22.4).toFixed(2);
+let g2=rG(),n2=rN(),v2=+(n2*22.4).toFixed(2);
+let g3=rG(),n3=rN(),v3=+(n3*22.4).toFixed(2);
+let g4=rG(),n4=rN(),m4=+(n4*g4.M).toFixed(2),v4=+(n4*22.4).toFixed(2);
+let g5=rG(),n5=rN(),v5=+(n5*22.4).toFixed(2),m5=+(n5*g5.M).toFixed(2);
+let g6=rG(),k=[0.5,1,1.5,2,3][Math.floor(Math.random()*5)],v6=+(k*22.4).toFixed(2);
+let N_str=(k*6.02).toFixed(2).replace('.',',');
+
+const list=[
+{t:`1. Вычислите объём (в литрах, н.у.) ${n1.toString().replace('.',',')} моль ${g1.n} (${g1.f}).`,a:v1,u:'л'},
+{t:`2. Какое количество вещества (в моль) содержится в ${v2.toString().replace('.',',')} л ${g2.n} (${g2.f}) при н.у.?`,a:n2,u:'моль'},
+{t:`3. Сравните газы: какой объём (в литрах, н.у.) займут ${n3.toString().replace('.',',')} моль тяжёлого газа ${g3.f} (M = ${g3.M} г/моль)?`,a:v3,u:'л'},
+{t:`4. Вычислите объём (в литрах, н.у.), который займёт ${g4.n} (${g4.f}) массой ${m4.toString().replace('.',',')} г.`,a:v4,u:'л'},
+{t:`5. Определите массу (в граммах) ${v5.toString().replace('.',',')} л ${g5.n} (${g5.f}), измеренных при н.у.`,a:m5,u:'г'},
+{t:`6. Какой объём (в литрах, н.у.) займёт порция ${g6.n} (${g6.f}), содержащая ${N_str} · 10²³ молекул?`,a:v6,u:'л'}
+];
+
+let html='';
+list.forEach((item,i)=>{
+ans.push(item.a);
+html+=`<div class="q"><p>${item.t}</p><input type="text" id="i${i}" class="inp" placeholder="Ответ (${item.u})"> <span style="color:#64748b">${item.u}</span><div class="fb" id="f${i}"></div></div>`;
+});
+document.getElementById('tasks').innerHTML=html;
+document.getElementById('chkBtn').disabled=false;
+document.getElementById('res').textContent='';
+}
+
+function check(){
+let score=0;
+ans.forEach((right,i)=>{
+let inp=document.getElementById('i'+i);
+let val=parseFloat(inp.value.trim().replace(',','.'));
+let fb=document.getElementById('f'+i);
+if(!isNaN(val)&&Math.abs(val-right)<=0.05){
+fb.textContent='Верно!';fb.className='fb ok';score++;
+}else{
+fb.textContent='Ошибка. Очистите поля или сгенерируйте новый вариант.';fb.className='fb err';
+}
+inp.disabled=true;
+});
+document.getElementById('chkBtn').disabled=true;
+document.getElementById('res').textContent=`Результат: ${score} из ${ans.length}`;
+}
+
+function clearAns(){
+document.querySelectorAll('.inp').forEach((e,i)=>{e.value='';e.disabled=false;document.getElementById('f'+i).textContent='';});
+document.getElementById('chkBtn').disabled=false;
+document.getElementById('res').textContent='';
+}
+
+gen();
+</script>
+</body>
+</html>
