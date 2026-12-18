@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Тренажёр по химии (8 класс)</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #f0f4f8; padding: 20px; max-width: 850px; margin: 0 auto; color: #333; }
+  h1 { text-align: center; color: #1e3a8a; }
+  .card { background: #fff; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  h2 { color: #2563eb; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; margin-top: 0; }
+  .hint { font-size: 0.9em; color: #555; background: #eef2ff; padding: 10px; border-left: 4px solid #3b82f6; margin-bottom: 15px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; }
+  .item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; text-align: center; font-size: 1.3em; font-weight: bold; }
+  .val { font-size: 0.75em; color: #dc2626; margin-bottom: 3px; text-align: left; padding-left: 28px; }
+  input.idx { width: 22px; height: 22px; text-align: center; font-size: 0.75em; border: 1px solid #94a3b8; border-radius: 4px; vertical-align: sub; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: 10px 5px; border-bottom: 1px solid #e2e8f0; font-size: 1.15em; }
+  input.cf { width: 26px; height: 26px; text-align: center; font-size: 1em; font-weight: bold; border: 1px solid #94a3b8; border-radius: 4px; color: #1d4ed8; }
+  select { padding: 6px; font-size: 0.95em; border: 1px solid #94a3b8; border-radius: 6px; }
+  .ok { background: #dcfce7 !important; border-color: #22c55e !important; color: #15803d !important; }
+  .err { background: #fee2e2 !important; border-color: #ef4444 !important; color: #b91c1c !important; }
+  .btns { text-align: center; margin-top: 20px; }
+  button { padding: 12px 25px; font-size: 1.1em; font-weight: bold; border: none; border-radius: 8px; cursor: pointer; margin: 5px; color: #fff; }
+  .b-chk { background: #2563eb; } .b-rst { background: #64748b; }
+  #res { margin-top: 20px; padding: 15px; border-radius: 8px; text-align: center; font-size: 1.2em; font-weight: bold; display: none; }
+</style>
+</head>
+<body>
+<h1>🧪 Тренажёр по химии (8 класс)</h1>
+
+<div class="card">
+  <h2>Задание 1. Составьте формулы по валентности</h2>
+  <div class="hint">💡 Впишите индексы в окошки. Если индекс равен <b>1</b>, оставьте окошко пустым (или впишите 1).</div>
+  <div class="grid">
+    <div class="item"><div class="val">VII</div>Cl<input class="idx" data-a="2" maxlength="1">O<input class="idx" data-a="7" maxlength="1"></div>
+    <div class="item"><div class="val">III</div>P<input class="idx" data-a="1" maxlength="1">H<input class="idx" data-a="3" maxlength="1"></div>
+    <div class="item"><div class="val">&nbsp;</div>Al<input class="idx" data-a="2" maxlength="1">S<input class="idx" data-a="3" maxlength="1"></div>
+    <div class="item"><div class="val">IV</div>C<input class="idx" data-a="1" maxlength="1">F<input class="idx" data-a="4" maxlength="1"></div>
+    <div class="item"><div class="val">III</div>N<input class="idx" data-a="2" maxlength="1">O<input class="idx" data-a="3" maxlength="1"></div>
+    <div class="item"><div class="val">&nbsp;</div>Ca<input class="idx" data-a="1" maxlength="1">Br<input class="idx" data-a="2" maxlength="1"></div>
+    <div class="item"><div class="val">&nbsp;</div>Mg<input class="idx" data-a="3" maxlength="1">N<input class="idx" data-a="2" maxlength="1"></div>
+    <div class="item"><div class="val">VI</div>S<input class="idx" data-a="1" maxlength="1">O<input class="idx" data-a="3" maxlength="1"></div>
+    <div class="item"><div class="val">IV</div>Si<input class="idx" data-a="1" maxlength="1">F<input class="idx" data-a="4" maxlength="1"></div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Задание 2. Расставьте коэффициенты и укажите тип реакции</h2>
+  <div class="hint">💡 Впишите коэффициенты перед формулами (если коэффициент <b>1</b> — поле можно оставить пустым) и выберите тип реакции из списка.</div>
+
+  <div class="row">
+    <div><input class="cf" data-a="1" maxlength="2">Cu(OH)<sub>2</sub> + <input class="cf" data-a="2" maxlength="2">HCl &rarr; <input class="cf" data-a="1" maxlength="2">CuCl<sub>2</sub> + <input class="cf" data-a="2" maxlength="2">H<sub>2</sub>O</div>
+    <select data-a="обмена"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="2" maxlength="2">Al + <input class="cf" data-a="1" maxlength="2">Fe<sub>2</sub>O<sub>3</sub> &rarr; <input class="cf" data-a="2" maxlength="2">Fe + <input class="cf" data-a="1" maxlength="2">Al<sub>2</sub>O<sub>3</sub></div>
+    <select data-a="замещения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="1" maxlength="2">CO<sub>2</sub> + <input class="cf" data-a="1" maxlength="2">H<sub>2</sub>O &rarr; <input class="cf" data-a="1" maxlength="2">H<sub>2</sub>CO<sub>3</sub></div>
+    <select data-a="соединения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="2" maxlength="2">Fe(OH)<sub>3</sub> &rarr; <input class="cf" data-a="1" maxlength="2">Fe<sub>2</sub>O<sub>3</sub> + <input class="cf" data-a="3" maxlength="2">H<sub>2</sub>O</div>
+    <select data-a="разложения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="2" maxlength="2">Al(OH)<sub>3</sub> &rarr; <input class="cf" data-a="1" maxlength="2">Al<sub>2</sub>O<sub>3</sub> + <input class="cf" data-a="3" maxlength="2">H<sub>2</sub>O</div>
+    <select data-a="разложения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="1" maxlength="2">Fe<sub>2</sub>O<sub>3</sub> + <input class="cf" data-a="3" maxlength="2">H<sub>2</sub>SO<sub>4</sub> &rarr; <input class="cf" data-a="1" maxlength="2">Fe<sub>2</sub>(SO<sub>4</sub>)<sub>3</sub> + <input class="cf" data-a="3" maxlength="2">H<sub>2</sub>O</div>
+    <select data-a="обмена"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="2" maxlength="2">H<sub>3</sub>PO<sub>4</sub> + <input class="cf" data-a="3" maxlength="2">Ca &rarr; <input class="cf" data-a="1" maxlength="2">Ca<sub>3</sub>(PO<sub>4</sub>)<sub>2</sub> + <input class="cf" data-a="3" maxlength="2">H<sub>2</sub></div>
+    <select data-a="замещения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+
+  <div class="row">
+    <div><input class="cf" data-a="2" maxlength="2">SO<sub>2</sub> + <input class="cf" data-a="1" maxlength="2">O<sub>2</sub> &rarr; <input class="cf" data-a="2" maxlength="2">SO<sub>3</sub></div>
+    <select data-a="соединения"><option value="">-- Тип реакции --</option><option value="соединения">соединения</option><option value="разложения">разложения</option><option value="замещения">замещения</option><option value="обмена">обмена</option></select>
+  </div>
+</div>
+
+<div class="btns">
+  <button class="b-chk" onclick="check()">Проверить ответы</button>
+  <button class="b-rst" onclick="clr()">Очистить всё</button>
+</div>
+<div id="res"></div>
+
+<script>
+function check() {
+  let tot = 0, ok = 0;
+  document.querySelectorAll('input, select').forEach(el => {
+    tot++;
+    const v = el.value.trim(), a = el.getAttribute('data-a');
+    const isOk = (el.tagName === 'INPUT' && a === '1' && (v === '' || v === '1')) || (v === a);
+    el.classList.remove('ok', 'err');
+    el.classList.add(isOk ? 'ok' : 'err');
+    if (isOk) ok++;
+  });
+  const p = Math.round((ok / tot) * 100);
+  const g = p >= 85 ? 5 : (p >= 70 ? 4 : (p >= 50 ? 3 : 2));
+  const r = document.getElementById('res');
+  r.style.display = 'block';
+  r.style.background = g >= 4 ? '#dcfce7' : (g === 3 ? '#fef9c3' : '#fee2e2');
+  r.style.color = g >= 4 ? '#166534' : (g === 3 ? '#854d0e' : '#991b1b');
+  r.innerHTML = `Верно: ${ok} из ${tot} (${p}%). Оценка: ${g}`;
+}
+
+function clr() {
+  document.querySelectorAll('input, select').forEach(el => { el.value = ''; el.classList.remove('ok', 'err'); });
+  document.getElementById('res').style.display = 'none';
+}
+</script>
+</body>
+</html>
