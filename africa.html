@@ -1,52 +1,39 @@
 <!DOCTYPE html>
-<html lang="ru" translate="no" class="notranslate">
-<head>
-<meta charset="UTF-8">
-<meta name="google" content="notranslate">
-<title>Тренажёр: береговая линия Африки (7 класс)</title>
+<html lang="ru" translate="no" class="notranslate"><head><meta charset="UTF-8"><meta name="google" content="notranslate"><title>Тренажёр: Африка (7 класс)</title>
 <style>
-  body{background:#f1f5f9;color:#0f172a;margin:12px;font-family:system-ui,sans-serif}
-  .w{max-width:1180px;margin:0 auto;background:#fff;padding:16px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-  h2{margin:0 0 8px;color:#1e3a8a;font-size:19px}
-  .hint{font-size:13px;color:#475569;margin-bottom:10px}
-  .main{display:flex;gap:14px;align-items:flex-start}
-  .map-box{position:relative;flex:1;min-width:320px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#1e3a5f}
-  .map-box img{width:100%;display:block;user-select:none;-webkit-user-drag:none}
-  .lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-  .pin{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:21px;padding:0 5px;border-radius:11px;background:rgba(255,255,255,.94);border:2px solid #1d4ed8;color:#1e3a8a;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.4);transition:transform .12s,background .12s;z-index:2}
-  .pin:hover,.pin.over{transform:translate(-50%,-50%) scale(1.08);background:#dbeafe;z-index:10}
-  .pin.filled{background:#eff6ff;border-color:#2563eb;color:#0f172a}
-  .pin.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
-  .pin.err{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
-  .side{width:270px;flex-shrink:0;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px}
-  .st{font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:8px}
-  .bank{display:flex;flex-wrap:wrap;gap:6px}
-  .tag{padding:5px 9px;background:#fff;border:1.5px solid #94a3b8;border-radius:6px;font-size:12.5px;font-weight:600;cursor:grab;user-select:none}
-  .tag:hover{border-color:#2563eb;background:#eff6ff}
-  .tag.sel{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
-  .tag.used{opacity:.35;pointer-events:none}
-  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-  button{padding:7px 13px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;font-weight:600;cursor:pointer;font-size:13.5px}
-  .okb{background:#16a34a;color:#fff;border-color:#16a34a}
-  .ansb{background:#d97706;color:#fff;border-color:#d97706}
-  .res{font-size:15px;font-weight:bold;margin-left:auto}
-  .cal{display:none;margin-top:10px;padding:8px;background:#fef9c3;border:1px solid #eab308;border-radius:6px;font-size:12px;font-family:monospace;word-break:break-all}
-  @media(max-width:860px){.main{flex-direction:column}.side{width:100%}}
-</style>
-</head>
-<body class="notranslate" translate="no">
+body{background:#f1f5f9;color:#0f172a;margin:12px;font-family:system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;background:#fff;padding:15px;border-radius:12px;box-shadow:0 4px 14px rgba(0,0,0,.08)}
+h2{margin:0 0 6px;color:#1e3a8a;font-size:19px}
+.hint{font-size:13px;color:#475569;margin-bottom:10px}
+.main{display:flex;gap:14px;align-items:flex-start}
+.map-box{position:relative;flex:1;min-width:320px;border:2px solid #334155;border-radius:8px;overflow:hidden;background:#1e3a5f}
+.map-box img{width:100%;display:block;user-select:none;-webkit-user-drag:none}
+.lines{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.pin{position:absolute;transform:translate(-50%,-50%);min-width:22px;height:21px;padding:0 5px;border-radius:11px;background:rgba(255,255,255,.94);border:2px solid #1d4ed8;color:#1e3a8a;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;white-space:nowrap;box-shadow:0 2px 5px rgba(0,0,0,.4);transition:transform .12s;z-index:2}
+.pin:hover,.pin.over{transform:translate(-50%,-50%) scale(1.08);background:#dbeafe;z-index:10}
+.pin.filled{background:#eff6ff;border-color:#2563eb;color:#0f172a}
+.pin.ok{background:#dcfce7;border-color:#16a34a;color:#14532d}
+.pin.err{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
+.pin.sh{background:#f3e8ff;border-color:#9333ea;color:#6b21a8}
+.side{width:265px;flex-shrink:0;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px}
+.st{font-size:13px;font-weight:700;color:#1e3a8a;margin-bottom:8px}
+.bank{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:5px 8px;background:#fff;border:1.5px solid #94a3b8;border-radius:6px;font-size:12.5px;font-weight:600;cursor:grab;user-select:none}
+.tag:hover{border-color:#2563eb;background:#eff6ff}
+.tag.sel{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.tag.used{opacity:.35;pointer-events:none}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;align-items:center}
+button{padding:7px 13px;border:1px solid #cbd5e1;border-radius:6px;background:#f8fafc;font-weight:600;cursor:pointer;font-size:13.5px}
+.okb{background:#16a34a;color:#fff;border-color:#16a34a}.ansb{background:#d97706;color:#fff;border-color:#d97706}
+.res{font-size:15px;font-weight:bold;margin-left:auto}
+@media(max-width:860px){.main{flex-direction:column}.side{width:100%}}
+</style></head><body class="notranslate" translate="no">
 <div class="w">
   <h2>Интерактивный тренажёр: береговая линия Африки (7 класс)</h2>
   <div class="hint">Перетащите название из списка справа на нужный маркер на карте (или нажмите на название, затем на маркер; повторный клик по маркеру очищает его).</div>
   <div class="main">
-    <div class="map-box" id="mBox">
-      <img src="africa.jpeg" alt="Карта Африки">
-      <svg class="lines" id="svgLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-    </div>
-    <div class="side">
-      <div class="st">Элементы береговой линии:</div>
-      <div class="bank" id="bank"></div>
-    </div>
+    <div class="map-box" id="mBox"><img src="africa.jpeg" alt="Карта Африки"><svg class="lines" id="svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg></div>
+    <div class="side"><div class="st">Элементы береговой линии:</div><div class="bank" id="bank"></div></div>
   </div>
   <div class="bar">
     <button class="okb" onclick="chk()">Проверить ответы</button>
@@ -54,108 +41,47 @@
     <button class="ansb" onclick="showAns()">Показать ответы</button>
     <span class="res" id="res"></span>
   </div>
-  <div class="cal" id="calBox"></div>
 </div>
 <script>
 const PTS=[
-  {id:1,n:'м. Бен-Секка',x:45.6,y:7.6},
-  {id:2,n:'м. Игольный',x:52.4,y:91.0},
-  {id:3,n:'м. Альмади',x:24.8,y:34.2},
-  {id:4,n:'м. Рас-Хафун',x:86.5,y:40.5,tx:78.6,ty:38.4},
-  {id:5,n:'Атлантический океан',x:19.5,y:66.0},
-  {id:6,n:'Индийский океан',x:81.5,y:66.0},
-  {id:7,n:'Средиземное море',x:52.5,y:5.5},
-  {id:8,n:'Красное море',x:68.0,y:25.0},
-  {id:9,n:'Гвинейский залив',x:38.5,y:47.5},
-  {id:10,n:'Аденский залив',x:79.0,y:33.5,tx:73.5,ty:35.0},
-  {id:11,n:'Гибралтарский пролив',x:31.5,y:8.2},
-  {id:12,n:'Баб-эль-Мандебский пролив',x:61.0,y:33.0,tx:70.2,ty:35.5},
-  {id:13,n:'Мозамбикский пролив',x:68.5,y:69.0},
-  {id:14,n:'о. Мадагаскар',x:74.8,y:77.5},
-  {id:15,n:'п-ов Сомали',x:71.8,y:41.5}
+  {id:1,n:'м. Бен-Секка',x:45.6,y:7.6},{id:2,n:'м. Игольный',x:52.4,y:91.0},{id:3,n:'м. Альмади',x:24.8,y:34.2},
+  {id:4,n:'м. Рас-Хафун',x:86.5,y:40.5,tx:78.6,ty:38.4},{id:5,n:'Атлантический океан',x:19.5,y:66.0},
+  {id:6,n:'Индийский океан',x:81.5,y:66.0},{id:7,n:'Средиземное море',x:52.5,y:5.5},{id:8,n:'Красное море',x:68.0,y:25.0},
+  {id:9,n:'Гвинейский залив',x:38.5,y:47.5},{id:10,n:'Аденский залив',x:79.0,y:33.5,tx:73.5,ty:35.0},
+  {id:11,n:'Гибралтарский пролив',x:31.5,y:8.2},{id:12,n:'Баб-эль-Мандебский пролив',x:61.0,y:33.0,tx:70.2,ty:35.5},
+  {id:13,n:'Мозамбикский пролив',x:68.5,y:69.0},{id:14,n:'о. Мадагаскар',x:74.8,y:77.5},{id:15,n:'п-ов Сомали',x:71.8,y:41.5}
 ];
-let placed={},selTag=null,dragTag=null,state={},calMode=false;
-function drawLines(){
-  const svg=document.getElementById('svgLines');
-  svg.innerHTML=PTS.filter(p=>p.tx!==undefined).map(p=>
-    `<line x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" stroke="#ffffff" stroke-width="0.35" stroke-dasharray="0.8 0.5"/>`+
-    `<circle cx="${p.tx}" cy="${p.ty}" r="0.55" fill="#facc15" stroke="#1e3a8a" stroke-width="0.25"/>`
-  ).join('');
-}
+let placed={},sel=null,drag=null,st={};
 function init(){
-  placed={};selTag=null;state={};document.getElementById('res').textContent='';
-  const mb=document.getElementById('mBox');
-  mb.querySelectorAll('.pin').forEach(e=>e.remove());
-  drawLines();
+  placed={};sel=null;st={};document.getElementById('res').textContent='';
+  const mb=document.getElementById('mBox');mb.querySelectorAll('.pin').forEach(e=>e.remove());
+  document.getElementById('svg').innerHTML=PTS.filter(p=>p.tx!==undefined).map(p=>
+    `<line x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" stroke="#fff" stroke-width="0.35" stroke-dasharray="0.8 0.5"/><circle cx="${p.tx}" cy="${p.ty}" r="0.55" fill="#facc15" stroke="#1e3a8a" stroke-width="0.25"/>`
+  ).join('');
   PTS.forEach(p=>{
-    const d=document.createElement('div');
-    d.className='pin';d.id='pin-'+p.id;d.style.left=p.x+'%';d.style.top=p.y+'%';
+    const d=document.createElement('div');d.className='pin';d.id='pin-'+p.id;d.style.left=p.x+'%';d.style.top=p.y+'%';
     d.ondragover=e=>{e.preventDefault();d.classList.add('over');};
     d.ondragleave=()=>d.classList.remove('over');
-    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');if(dragTag)put(p.id,dragTag);};
-    d.onclick=()=>{
-      if(calMode)return;
-      if(selTag){put(p.id,selTag);selTag=null;render();}
-      else if(placed[p.id]){delete placed[p.id];delete state[p.id];render();}
-    };
-    d.onmousedown=e=>{
-      if(!calMode)return;
-      e.preventDefault();
-      const rect=mb.getBoundingClientRect();
-      const move=ev=>{
-        p.x=+(((ev.clientX-rect.left)/rect.width)*100).toFixed(1);
-        p.y=+(((ev.clientY-rect.top)/rect.height)*100).toFixed(1);
-        d.style.left=p.x+'%';d.style.top=p.y+'%';
-        drawLines();
-        document.getElementById('calBox').textContent='Координаты: '+JSON.stringify(PTS.map(({id,n,x,y,tx,ty})=>({id,n,x,y,...(tx!==undefined?{tx,ty}:{}) })));
-      };
-      const up=()=>{window.removeEventListener('mousemove',move);window.removeEventListener('mouseup',up);};
-      window.addEventListener('mousemove',move);window.addEventListener('mouseup',up);
-    };
+    d.ondrop=e=>{e.preventDefault();d.classList.remove('over');if(drag)put(p.id,drag);};
+    d.onclick=()=>{if(sel){put(p.id,sel);sel=null;render();}else if(placed[p.id]){delete placed[p.id];delete st[p.id];render();}};
     mb.appendChild(d);
-  });
-  render();
+  });render();
 }
-function put(id,name){
-  Object.keys(placed).forEach(k=>{if(placed[k]===name)delete placed[k];});
-  placed[id]=name;delete state[id];render();
-}
+function put(id,name){Object.keys(placed).forEach(k=>{if(placed[k]===name)delete placed[k];});placed[id]=name;delete st[id];render();}
 function render(){
   const used=new Set(Object.values(placed));
-  const shuffled=[...PTS].sort((a,b)=>a.n.localeCompare(b.n));
-  document.getElementById('bank').innerHTML=shuffled.map(p=>{
-    const u=used.has(p.n),s=selTag===p.n;
-    return `<div class="tag${u?' used':''}${s?' sel':''}" draggable="${!u}" ondragstart="dragTag='${p.n}'" onclick="pick('${p.n}')">${p.n}</div>`;
-  }).join('');
-  PTS.forEach(p=>{
-    const el=document.getElementById('pin-'+p.id),v=placed[p.id];
-    el.textContent=v||p.id;
-    el.className='pin'+(v?' filled':'')+(state[p.id]?' '+state[p.id]:'');
-  });
+  document.getElementById('bank').innerHTML=[...PTS].sort((a,b)=>a.n.localeCompare(b.n)).map(p=>
+    `<div class="tag${used.has(p.n)?' used':''}${sel===p.n?' sel':''}" draggable="${!used.has(p.n)}" ondragstart="drag='${p.n}'" onclick="sel=(sel==='${p.n}'?null:'${p.n}');render()">${p.n}</div>`
+  ).join('');
+  PTS.forEach(p=>{const el=document.getElementById('pin-'+p.id),v=placed[p.id];el.textContent=v||p.id;el.className='pin'+(v?' filled':'')+(st[p.id]?' '+st[p.id]:'');});
 }
-function pick(n){selTag=(selTag===n?null:n);render();}
 function chk(){
-  let ok=0;
-  PTS.forEach(p=>{if(placed[p.id]===p.n){state[p.id]='ok';ok++;}else state[p.id]='err';});
-  render();
-  const r=document.getElementById('res');
-  r.textContent=`Верно: ${ok} из ${PTS.length}`;
-  r.style.color=ok===PTS.length?'#16a34a':'#dc2626';
+  let ok=0;PTS.forEach(p=>{if(placed[p.id]===p.n){st[p.id]='ok';ok++;}else st[p.id]='err';});render();
+  const r=document.getElementById('res');r.textContent=`Верно: ${ok} из ${PTS.length}`;r.style.color=ok===PTS.length?'#16a34a':'#dc2626';
 }
 function showAns(){
-  PTS.forEach(p=>{placed[p.id]=p.n;state[p.id]='ok';});
-  render();
-  const r=document.getElementById('res');r.textContent='Показаны все объекты';r.style.color='#1e3a8a';
+  PTS.forEach(p=>{placed[p.id]=p.n;st[p.id]='sh';});render();
+  const r=document.getElementById('res');r.textContent='Показаны все объекты';r.style.color='#6b21a8';
 }
-document.addEventListener('keydown',e=>{
-  if(e.key.toLowerCase()==='k'||e.key.toLowerCase()==='л'){
-    calMode=!calMode;
-    const cb=document.getElementById('calBox');
-    cb.style.display=calMode?'block':'none';
-    if(calMode)cb.textContent='РЕЖИМ НАСТРОЙКИ ВКЛЮЧЕН: двигайте маркеры мышкой по карте.';
-  }
-});
 init();
-</script>
-</body>
-</html>
+</script></body></html>
